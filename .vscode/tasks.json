@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Claude: Start",
+      "type": "shell",
+      "command": "claude",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "group": "claude"
+      },
+      "group": "none",
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Claude: Run /standup",
+      "type": "shell",
+      "command": "claude --print '/standup'",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": true
+      },
+      "group": "none"
+    },
+    {
+      "label": "Claude: Review staged changes",
+      "type": "shell",
+      "command": "claude --print '/review $(git diff --name-only --cached | tr \"\\n\" \" \")'",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": true
+      },
+      "group": "none"
+    },
+    {
+      "label": "Claude: Show tasks",
+      "type": "shell",
+      "command": "cat TASKS.md",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "none"
+    },
+    {
+      "label": "Claude: Update memory",
+      "type": "shell",
+      "command": "claude --print '/remember ${input:memoryNote}'",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": true
+      },
+      "group": "none"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "memoryNote",
+      "type": "promptString",
+      "description": "What should Claude remember?",
+      "default": ""
+    }
+  ]
+}

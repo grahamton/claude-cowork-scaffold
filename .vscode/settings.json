@@ -1,0 +1,44 @@
+{
+  // ── Claude Code ──────────────────────────────────────────────────
+  // Claude Code reads CLAUDE.md automatically — keep it at root
+  "claude.projectContextFile": "CLAUDE.md",
+
+  // ── Copilot ──────────────────────────────────────────────────────
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": true,
+    "plaintext": true
+  },
+  // Let Copilot and Claude coexist — Copilot handles inline completions,
+  // Claude handles agentic tasks via the terminal
+  "github.copilot.editor.enableAutoCompletions": true,
+
+  // ── Editor ───────────────────────────────────────────────────────
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "files.trimTrailingWhitespace": true,
+
+  // ── Task tracking ────────────────────────────────────────────────
+  "todo-tree.general.tags": ["TODO", "FIXME", "TASK", "CLAUDE", "NEXT"],
+  "todo-tree.highlights.defaultHighlight": {
+    "type": "text-and-comment"
+  },
+
+  // ── Markdown ─────────────────────────────────────────────────────
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": { "other": true, "comments": false, "strings": false }
+  },
+
+  // ── Terminal ─────────────────────────────────────────────────────
+  // Open integrated terminal at workspace root (where Claude Code runs)
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  // ── Explorer ─────────────────────────────────────────────────────
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "CLAUDE.md": "TASKS.md, memory/",
+    "*.ts": "${capture}.js, ${capture}.d.ts, ${capture}.test.ts",
+    "*.js": "${capture}.test.js"
+  }
+}

@@ -1,0 +1,2 @@
+# claude-cowork-scaffold
+
